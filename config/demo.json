@@ -1,0 +1,5 @@
+{
+  "id":"demo", "mode":"advanced", "target":"demo", "startDemo":true,
+  "baseURL":"http://127.0.0.1:4173", "suites":["unit","integration","api","e2e"],
+  "bdd":{"enabled":false}, "ai":{"enabled":false}
+}

@@ -1,0 +1,6 @@
+{
+  "id":"intelligent-demo", "mode":"intelligent", "target":"demo", "startDemo":true,
+  "baseURL":"http://127.0.0.1:4173", "suites":["unit","integration","api","e2e"],
+  "bdd":{"enabled":true,"mode":"structured","requireMapped":true,"source":{"type":"json","path":"examples/requirements/manual.json"}},
+  "ai":{"enabled":false}
+}

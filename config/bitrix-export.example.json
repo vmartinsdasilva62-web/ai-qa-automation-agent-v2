@@ -1,0 +1,40 @@
+{
+  "id": "bitrix-demo",
+  "mode": "intelligent",
+  "target": "demo",
+  "startDemo": true,
+  "baseURL": "http://127.0.0.1:4173",
+  "suites": [
+    "unit",
+    "integration",
+    "api",
+    "e2e"
+  ],
+  "bdd": {
+    "enabled": true,
+    "mode": "structured",
+    "requireMapped": false,
+    "source": {
+      "type": "json",
+      "path": "examples/requirements/bitrix-export.json",
+      "itemsPath": [
+        "result",
+        "items"
+      ],
+      "mapping": {
+        "id": [
+          "id"
+        ],
+        "title": [
+          "title"
+        ],
+        "description": [
+          "description"
+        ]
+      }
+    }
+  },
+  "ai": {
+    "enabled": false
+  }
+}

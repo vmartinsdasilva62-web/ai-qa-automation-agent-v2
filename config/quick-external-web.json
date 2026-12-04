@@ -1,0 +1,26 @@
+
+{
+  "id": "quick-external-web",
+  "mode": "quick",
+  "target": "quick",
+  "startDemo": false,
+  "authorized": true,
+  "baseURL": "https://www.saucedemo.com",
+  "suites": ["e2e"],
+  "quick": {
+    "api": [],
+    "pages": [
+      {
+        "name": "Sauce Demo - Login Page",
+        "path": "/",
+        "title": "Swag Labs"
+      }
+    ]
+  },
+  "bdd": {
+    "enabled": false
+  },
+  "ai": {
+    "enabled": false
+  }
+}

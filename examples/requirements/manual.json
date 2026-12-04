@@ -1,0 +1,4 @@
+[
+ {"id":"REQ-01","title":"Normalizar título","description":"Remover espaços externos do título de tarefa.","scenarios":[{"title":"Normalizar título","given":"um título com espaços externos","when":"a função de validação normaliza o título","then":"o título é devolvido sem espaços externos","testId":"UNIT-01"}]},
+ {"id":"REQ-02","title":"API de tarefas","description":"A API deve rejeitar JSON malformado.","scenarios":[{"title":"Rejeitar JSON malformado","given":"o endpoint de tarefas está disponível","when":"o cliente envia bytes de JSON malformado","then":"a API retorna HTTP 400 e Invalid JSON","testId":"API-04"}]}
+]

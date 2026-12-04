@@ -1,0 +1,41 @@
+{
+  "id": "jira-demo",
+  "mode": "intelligent",
+  "target": "demo",
+  "startDemo": true,
+  "baseURL": "http://127.0.0.1:4173",
+  "suites": [
+    "unit",
+    "integration",
+    "api",
+    "e2e"
+  ],
+  "bdd": {
+    "enabled": true,
+    "mode": "structured",
+    "requireMapped": false,
+    "source": {
+      "type": "json",
+      "path": "examples/requirements/jira-export.json",
+      "itemsPath": [
+        "issues"
+      ],
+      "mapping": {
+        "id": [
+          "key"
+        ],
+        "title": [
+          "fields",
+          "summary"
+        ],
+        "description": [
+          "fields",
+          "description"
+        ]
+      }
+    }
+  },
+  "ai": {
+    "enabled": false
+  }
+}

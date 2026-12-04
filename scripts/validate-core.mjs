@@ -1,0 +1,23 @@
+// Dependency-free validation of the orchestration helpers. Playwright remains the only project test framework.
+import assert from 'node:assert/strict';
+import {loadConfig} from '../src/core/config.mjs';
+import {normalizeExport,loadRequirements} from '../src/connectors/json-source.mjs';
+import {buildPlan,traceability,parseFeature,renderStructured} from '../src/bdd/plan.mjs';
+import {summarize} from '../src/core/summary.mjs';
+const demo=loadConfig('config/demo.json'),quick=loadConfig('config/quick-demo.json'),intel=loadConfig('config/intelligent-demo.json');
+assert.equal(demo.suites.length,4);assert.equal(quick.suites.length,2);assert.equal(quick.testDir,'tests-quick');assert.throws(()=>loadConfig('config/quick-client.example.json'),/authorized/);
+assert.equal((await buildPlan(demo)).enabled,false);
+const plan=await buildPlan(intel);assert.equal(plan.scenarios.length,2);assert.equal(plan.issues.length,0);
+const approved=plan.scenarios.map(s=>({title:s.testIds[0]+' | actual test',status:'expected',lastResult:'passed',expectedStatus:'passed'}));
+assert.equal(traceability(plan,approved).gate,'PASSED');assert.equal(traceability(plan,[]).gate,'INCOMPLETE');assert.equal(traceability(plan,[...approved,approved[0]]).rows[0].status,'AMBIGUOUS');
+assert.equal(traceability(plan,[{...approved[0],status:'unexpected',lastResult:'failed'},approved[1]]).gate,'FAILED');
+assert.equal(traceability(plan,[{...approved[0],expectedStatus:'failed'},approved[1]]).rows[0].status,'FAILED');
+const imported=await buildPlan(loadConfig('config/import-bdd-demo.json'));assert.equal(imported.scenarios[0].testIds[0],'E2E-01');
+const azure=loadConfig('config/azure-export.example.json');assert.equal(loadRequirements(azure.bdd.source)[0].title,'Validar página inicial');const ap=await buildPlan(azure);assert.equal(ap.requiresReview.length,1);assert.equal(ap.scenarios.length,0);
+const invalid=parseFeature('Funcionalidade: A\nCenário: Test\nEntão erro','a.feature');assert.ok(invalid.scenarios[0].issue);
+assert.ok(parseFeature('Feature: A\nScenario Outline: B\nExamples:','b.feature').issues.length);
+assert.equal(renderStructured({title:'Login',scenarios:[]}),null);
+assert.throws(()=>normalizeExport([{id:'1',title:'One'},{id:'1',title:'Two'}]),/Duplicate/);
+const sample=(status='expected',last='passed',expected='passed')=>({suites:[{specs:[{title:'API-01 | test',tests:[{projectName:'api',status,expectedStatus:expected,results:[{status:last}]}]}]}],errors:[]});
+assert.equal(summarize(sample(),['api'],0).gate,'PASSED');assert.equal(summarize(sample(),['api','e2e'],0).gate,'INCOMPLETE');assert.equal(summarize(sample('unexpected','failed'),['api'],1).gate,'FAILED');assert.equal(summarize(sample('skipped','skipped'),['api'],0).gate,'INCOMPLETE');assert.equal(summarize(sample('expected','failed','failed'),['api'],0).gate,'FAILED');assert.equal(summarize(sample('flaky','passed'),['api'],0).gate,'FAILED');
+console.log('Core checks passed: config, BDD disabled, normalization, generation, import, mapping, gate and invalid inputs.');

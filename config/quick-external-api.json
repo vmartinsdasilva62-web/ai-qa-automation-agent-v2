@@ -1,0 +1,40 @@
+
+{
+  "id": "quick-external-api",
+  "mode": "quick",
+  "target": "quick",
+  "startDemo": false,
+  "authorized": true,
+  "baseURL": "https://jsonplaceholder.typicode.com",
+  "suites": ["api"],
+  "quick": {
+    "api": [
+      {
+        "name": "List posts",
+        "path": "/posts",
+        "status": 200
+      },
+      {
+        "name": "Get post by ID",
+        "path": "/posts/1",
+        "status": 200,
+        "json": {
+          "id": 1,
+          "userId": 1
+        }
+      },
+      {
+        "name": "Get nonexistent post",
+        "path": "/posts/999999",
+        "status": 404
+      }
+    ],
+    "pages": []
+  },
+  "bdd": {
+    "enabled": false
+  },
+  "ai": {
+    "enabled": false
+  }
+}

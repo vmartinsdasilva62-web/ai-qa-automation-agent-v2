@@ -1,0 +1,32 @@
+{
+  "name": "ai-qa-automation-agent",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright-based QA automation orchestrator with an isolated demo application",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/demo/server.mjs",
+    "test": "node scripts/qa-agent.mjs",
+    "test:unit": "playwright test --project=unit",
+    "test:integration": "playwright test --project=integration",
+    "test:api": "playwright test --project=api",
+    "test:e2e": "playwright test --project=e2e",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --project=e2e --headed",
+    "test:list": "playwright test --list",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "qa:ai": "node scripts/ai-analysis.mjs",
+    "qa": "node scripts/qa-agent.mjs",
+    "bdd": "node scripts/bdd-plan.mjs",
+    "validate:core": "node scripts/validate-core.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/node": "22.15.3",
+    "typescript": "5.8.3"
+  }
+}

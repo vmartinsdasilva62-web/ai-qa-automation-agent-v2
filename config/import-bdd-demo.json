@@ -1,0 +1,6 @@
+{
+  "id":"import-bdd-demo", "mode":"intelligent", "target":"demo", "startDemo":true,
+  "baseURL":"http://127.0.0.1:4173", "suites":["unit","integration","api","e2e"],
+  "bdd":{"enabled":true,"mode":"feature","requireMapped":true,"source":{"type":"feature","path":"examples/requirements/existing.feature"}},
+  "ai":{"enabled":false}
+}

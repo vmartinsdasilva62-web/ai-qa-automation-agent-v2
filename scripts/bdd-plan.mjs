@@ -1,0 +1,3 @@
+import {loadConfig} from '../src/core/config.mjs';
+import {buildPlan} from '../src/bdd/plan.mjs';
+try{const args=process.argv.slice(2);if(args.length!==2||args[0]!=='--config')throw new Error('Usage: npm run bdd -- --config config/intelligent-demo.json');const c=loadConfig(args[1]);if(!c.bdd.enabled)throw new Error('BDD disabled in config');const p=await buildPlan(c);console.log(`${p.scenarios.length} scenarios; ${p.issues.length} issues; ${p.requiresReview.length} requirements need review. ${c.reportDir}/bdd/plan.json`);if(p.issues.length||p.requiresReview.length||!p.scenarios.length)process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}

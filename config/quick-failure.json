@@ -1,0 +1,40 @@
+
+{
+  "id": "quick-failure",
+  "mode": "quick",
+  "target": "quick",
+  "startDemo": true,
+  "baseURL": "http://127.0.0.1:4173",
+  "suites": ["api", "e2e"],
+  "quick": {
+    "api": [
+      {
+        "name": "health endpoint",
+        "path": "/health",
+        "status": 200,
+        "json": {
+          "status": "ok"
+        }
+      },
+      {
+        "name": "list tasks",
+        "path": "/api/tasks",
+        "status": 200
+      }
+    ],
+    "pages": [
+      {
+        "name": "dashboard",
+        "path": "/",
+        "title": "INVALID TITLE",
+        "heading": "QA Task Lab"
+      }
+    ]
+  },
+  "bdd": {
+    "enabled": false
+  },
+  "ai": {
+    "enabled": false
+  }
+}

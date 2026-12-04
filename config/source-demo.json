@@ -1,0 +1,8 @@
+{
+  "id": "source-demo",
+  "authorized": true,
+  "projectRoot": ".",
+  "sourceRoots": ["src/demo"],
+  "testRoots": ["tests"],
+  "ai": { "enabled": false, "model": "qwen2.5-coder:3b" }
+}

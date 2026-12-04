@@ -1,0 +1,8 @@
+{
+  "id": "cliente-exemplo",
+  "authorized": false,
+  "projectRoot": "C:/projetos/cliente-exemplo",
+  "sourceRoots": ["src"],
+  "testRoots": ["tests"],
+  "ai": { "enabled": false, "model": "qwen2.5-coder:3b" }
+}

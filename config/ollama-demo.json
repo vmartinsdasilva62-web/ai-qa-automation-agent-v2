@@ -1,0 +1,6 @@
+{
+  "id":"ollama-demo", "mode":"intelligent", "target":"demo", "startDemo":true,
+  "baseURL":"http://127.0.0.1:4173", "suites":["unit","integration","api","e2e"],
+  "bdd":{"enabled":true,"mode":"ollama","requireMapped":false,"source":{"type":"json","path":"examples/requirements/manual.json"}},
+  "ai":{"enabled":true,"model":"qwen2.5-coder:3b","analyzeFailures":true}
+}

@@ -1,0 +1,15 @@
+node_modules/
+reports/
+test-results/
+playwright-report/
+playwright/.cache/
+.env
+.env.*
+!.env.example
+*.log
+# Keep real client material outside public version control.
+clients/*/
+!clients/custom-demo/
+config/*.local.json
+examples/requirements/private/
+qa-evidence/

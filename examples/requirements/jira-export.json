@@ -1,0 +1,11 @@
+{
+  "issues": [
+    {
+      "key": "DEMO-7",
+      "fields": {
+        "summary": "Validar dashboard",
+        "description": "A página inicial deve apresentar o título esperado."
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "id":"example-client", "mode":"quick", "target":"quick", "startDemo":false, "authorized":false,
+  "baseURL":"https://example.com", "suites":["api","e2e"],
+  "quick":{"api":[{"name":"health","path":"/health","status":200}],"pages":[{"name":"home","path":"/","title":"Replace with actual page title"}]},
+  "bdd":{"enabled":false}, "ai":{"enabled":false}
+}
