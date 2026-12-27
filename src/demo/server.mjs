@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+import { takeCoverage } from 'node:v8';
 import { MemoryTaskRepository, TaskService } from './tasks.mjs';
 
 const service = new TaskService(new MemoryTaskRepository(), randomUUID);
@@ -40,4 +41,7 @@ const server = createServer(async (req, res) => {
     return json(res, 404, {error:'Not found'});
   } catch (err) { return json(res, 400, {error: err.message}); }
 });
-server.listen(4173, '127.0.0.1', () => console.log('Demo ready: http://127.0.0.1:4173'));
+server.listen(4173, '127.0.0.1', () => console.log(`Demo ready: http://127.0.0.1:4173${process.env.NODE_V8_COVERAGE ? ' (V8 coverage enabled)' : ''}`));
+const shutdown=()=>server.close(()=>{takeCoverage();if(process.connected)process.disconnect();});
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, shutdown);
+if(process.send)process.on('message',message=>{if(message?.type==='shutdown')shutdown();});

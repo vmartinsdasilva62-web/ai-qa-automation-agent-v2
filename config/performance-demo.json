@@ -1,0 +1,14 @@
+{
+  "id": "performance-demo",
+  "mode": "advanced",
+  "target": "demo",
+  "startDemo": true,
+  "baseURL": "http://127.0.0.1:4173",
+  "suites": ["api", "performance"],
+  "performance": {
+    "apiIterations": 10,
+    "maxApiP95Ms": 2000
+  },
+  "bdd": { "enabled": false },
+  "ai": { "enabled": false }
+}

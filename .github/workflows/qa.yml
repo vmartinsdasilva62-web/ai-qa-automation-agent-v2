@@ -11,12 +11,17 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run typecheck
+      - if: github.event_name == 'pull_request'
+        run: node scripts/pr-impact.mjs --base "origin/${{ github.base_ref }}"
+      - run: npm run test:smoke
       - run: npm test
       - uses: actions/upload-artifact@v4
         if: always()

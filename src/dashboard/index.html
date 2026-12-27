@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Qualidade | AI QA Automation Agent</title>
+  <style>
+    :root{color-scheme:dark;font:16px system-ui;background:#101827;color:#e7edf6}
+    body{max-width:1100px;margin:40px auto;padding:0 20px}
+    h1{margin-bottom:8px}p{color:#b9c8da}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:24px 0}
+    .card,section{background:#1d293b;border:1px solid #334155;border-radius:10px;padding:16px}
+    .value{display:block;font-size:1.6rem;font-weight:700;margin-top:8px}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #334155}
+    .passed{color:#86efac}.failed{color:#fca5a5}.incomplete{color:#fde68a}
+  </style>
+</head>
+<body>
+  <h1>Dashboard de qualidade</h1>
+  <p>Histórico local das execuções do agente. Relatórios e evidências permanecem neste computador.</p>
+  <div id="cards" class="cards"></div>
+  <section><h2>Execuções</h2><div id="runs">Carregando histórico...</div></section>
+  <script>
+    const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    fetch('/api/runs').then(async response=>{if(!response.ok)throw new Error(`HTTP ${response.status}`);return response.json();}).then(runs=>{
+      const latest=runs[0];const totals=latest?.totals??{};
+      document.querySelector('#cards').innerHTML=[
+        ['Projetos',new Set(runs.map(run=>run.project)).size],
+        ['Execuções',runs.length],
+        ['Último gate',latest?.gate??'—'],
+        ['Última cobertura de funções',latest?.coverage?.functionPercent==null?'—':`${latest.coverage.functionPercent}%`],
+      ].map(([label,value])=>`<div class="card">${esc(label)}<span class="value">${esc(value)}</span></div>`).join('');
+      document.querySelector('#runs').innerHTML=runs.length?`<table><thead><tr><th>Data</th><th>Projeto</th><th>Gate</th><th>Testes</th><th>Cobertura de funções</th></tr></thead><tbody>${runs.map(run=>`<tr><td>${esc(run.startedAt)}</td><td>${esc(run.project)}</td><td class="${esc(String(run.gate).toLowerCase())}">${esc(run.gate)}</td><td>${esc(run.totals?.passed??0)}/${esc(run.totals?.total??0)}</td><td>${run.coverage?.functionPercent==null?'—':`${esc(run.coverage.functionPercent)}%`}</td></tr>`).join('')}</tbody></table>`:'Nenhuma execução registrada ainda.';
+    }).catch(error=>{document.querySelector('#runs').textContent=`Falha ao carregar histórico: ${error.message}`;});
+  </script>
+</body>
+</html>
